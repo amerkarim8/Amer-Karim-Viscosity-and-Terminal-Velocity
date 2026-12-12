@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amer Karim — Viscosity and Terminal Velocity</title>
+<style>
+:root{--ink:#13212c;--muted:#5b7085;--line:#d8e1e8;--bg:#f5f8fa;--accent:#0b6f9c;--warn:#a3231b}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+header{background:var(--ink);color:#fff;padding:18px 20px}
+header h1{margin:0;font-size:1.25rem}
+header p{margin:4px 0 0;color:#b9cddc;font-size:.9rem}
+main{max-width:920px;margin:0 auto;padding:18px}
+section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+h2{margin:0 0 10px;font-size:1.05rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+label{display:block;font-weight:600;font-size:.88rem;margin-bottom:4px}
+input{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fbfdfe;direction:ltr;text-align:left}
+.hint{color:var(--muted);font-size:.82rem;margin:6px 0 0}
+button{font:inherit;font-weight:600;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:9px 18px;cursor:pointer;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:8px}
+th,td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:right}
+td.num{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left}
+.err{color:var(--warn);font-weight:600}
+.big{direction:rtl;text-align:center;background:#f0f7fb;border-radius:8px;padding:10px;margin-top:10px;font-size:1rem}
+.big .ltr{display:inline-block;direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,Menlo,Consolas,monospace}
+footer{color:var(--muted);font-size:.82rem;text-align:center;padding:8px 0 24px}
+</style>
+<header>
+  <h1>Amer Karim — Viscosity and Terminal Velocity</h1>
+  <p>قوة الاحتكاك الداخلي في السائل، السرعة الحدية لكرة تسقط فيه، معامل اللزوجة من تجربة، وعدد رينولدز</p>
+</header>
+<main>
+
+<section>
+  <h2>1) السرعة الحدية لكرة في سائل</h2>
+  <div class="grid">
+    <div><label for="r1">نصف قطر الكرة (m)</label><input id="r1" value="0.001"></div>
+    <div><label for="db1">كثافة الكرة (kg/m³)</label><input id="db1" value="7800"></div>
+    <div><label for="df1">كثافة السائل (kg/m³)</label><input id="df1" value="900"></div>
+    <div><label for="e1">معامل اللزوجة (Pa·s)</label><input id="e1" value="0.5"></div>
+    <div><label for="g1">عجلة الجذب (m/s²)</label><input id="g1" value="9.81"></div>
+  </div>
+  <button onclick="runT()">احسب</button>
+  <div id="tout"></div>
+  <p class="hint">عند السرعة الحدية: الوزن = قوة الاحتكاك + قوة دفع السائل، ومنها v = 2r²(ρ<sub>الكرة</sub> − ρ<sub>السائل</sub>)g / 9η.</p>
+</section>
+
+<section>
+  <h2>2) معامل اللزوجة من سقوط مقاس</h2>
+  <div class="grid">
+    <div><label for="r2">نصف قطر الكرة (m)</label><input id="r2" value="0.001"></div>
+    <div><label for="db2">كثافة الكرة (kg/m³)</label><input id="db2" value="7800"></div>
+    <div><label for="df2">كثافة السائل (kg/m³)</label><input id="df2" value="900"></div>
+    <div><label for="v2">السرعة المقاسة (m/s)</label><input id="v2" value="0.0300838"></div>
+    <div><label for="g2">عجلة الجذب (m/s²)</label><input id="g2" value="9.81"></div>
+  </div>
+  <button onclick="runEta()">احسب</button>
+  <div id="etaout"></div>
+  <p class="hint">نفس القانون بالعكس: η = 2r²(ρ<sub>الكرة</sub> − ρ<sub>السائل</sub>)g / 9v، وهي طريقة قياس اللزوجة في المعمل.</p>
+</section>
+
+<section>
+  <h2>3) عدد رينولدز: هل قانون ستوكس مسموح هنا؟</h2>
+  <div class="grid">
+    <div><label for="df3">كثافة السائل (kg/m³)</label><input id="df3" value="900"></div>
+    <div><label for="d3">قطر الكرة (m)</label><input id="d3" value="0.002"></div>
+    <div><label for="e3">معامل اللزوجة (Pa·s)</label><input id="e3" value="0.5"></div>
+    <div><label for="v3">السرعة (m/s)</label><input id="v3" value="0.0300838"></div>
+  </div>
+  <button onclick="runRe()">احسب</button>
+  <div id="reout"></div>
+  <p class="hint">لو عدد رينولدز أقل من واحد يكون السريان صفحياً وقانون ستوكس صالحاً؛ فوق ذلك يبدأ القانون يبالغ في تقدير المقاومة.</p>
+</section>
+
+<section>
+  <h2>4) الكرة بتقرب من السرعة الحدية إزاي</h2>
+  <div class="grid">
+    <div><label for="r4">نصف قطر الكرة (m)</label><input id="r4" value="0.001"></div>
+    <div><label for="db4">كثافة الكرة (kg/m³)</label><input id="db4" value="7800"></div>
+    <div><label for="df4">كثافة السائل (kg/m³)</label><input id="df4" value="900"></div>
+    <div><label for="e4">معامل اللزوجة (Pa·s)</label><input id="e4" value="0.5"></div>
+    <div><label for="t4">الزمن منذ السقوط (s)</label><input id="t4" value="0.01"></div>
+  </div>
+  <button onclick="runTau()">احسب</button>
+  <div id="tauout"></div>
+  <p class="hint">v(t) = v<sub>حدية</sub>(1 − e<sup>−t/τ</sup>) و τ = 2ρ<sub>الكرة</sub>r² / 9η، أي الزمن اللازم للوصول إلى 63% من السرعة الحدية.</p>
+</section>
+
+</main>
+<footer>Amer Karim — Viscosity and Terminal Velocity. كل رقم على الصفحة من lib.js نفسه الذي تشتغل عليه الاختبارات.</footer>
+<script src="lib.js"></script>
+<script>
+function num(id){var v=document.getElementById(id).value.trim();if(v===''){throw new Error('الحقل فاضي');}return Number(v);}
+function f(x){
+  if(!isFinite(x)) return '—';
+  var a=Math.abs(x);
+  if(a!==0&&(a<1e-4||a>=1e6)) return x.toExponential(4);
+  return x.toFixed(6);
+}
+function row(k,v){return '<tr><td>'+k+'</td><td class="num">'+v+'</td></tr>';}
+function fail(id,e){document.getElementById(id).innerHTML='<p class="err">'+e.message+'</p>';}
+function runT(){
+  try{
+    var t=ViscosityTerminal.terminalVelocity({radius:num('r1'),bodyDensity:num('db1'),fluidDensity:num('df1'),viscosity:num('e1'),g:num('g1')});
+    document.getElementById('tout').innerHTML='<table>'+
+      row('السرعة الحدية (m/s)',f(t.velocity))+
+      row('السرعة الحدية (cm/s)',f(t.velocity*100))+
+      row('كتلة الكرة (kg)',f(t.mass))+
+      row('الوزن (N)',f(t.weight))+
+      row('قوة دفع السائل (N)',f(t.buoyancy))+
+      row('قوة الاحتكاك عند السرعة الحدية (N)',f(t.drag))+
+      row('الاحتكاك + الدفع (N)',f(t.drag+t.buoyancy))+
+      '</table>'+
+      '<p class="big">كرة نصف قطرها <span class="ltr">'+f(num('r1'))+'</span> m تستقر على <span class="ltr">'+f(t.velocity*100)+'</span> cm/s</p>';
+  }catch(e){fail('tout',e);}
+}
+function runEta(){
+  try{
+    var eta=ViscosityTerminal.viscosityFromFall({radius:num('r2'),bodyDensity:num('db2'),fluidDensity:num('df2'),velocity:num('v2'),g:num('g2')});
+    document.getElementById('etaout').innerHTML='<table>'+
+      row('معامل اللزوجة (Pa·s)',f(eta))+
+      row('معامل اللزوجة (poise)',f(eta*10))+
+      '</table>';
+  }catch(e){fail('etaout',e);}
+}
+function runRe(){
+  try{
+    var re=ViscosityTerminal.reynolds({fluidDensity:num('df3'),diameter:num('d3'),viscosity:num('e3'),velocity:num('v3')});
+    var verdict=re<1?'السريان صفحي وقانون ستوكس صالح':(re<1000?'السريان في منطقة انتقالية، والنتيجة تقريبية':'السريان مضطرب وقانون ستوكس لا يصلح');
+    document.getElementById('reout').innerHTML='<table>'+
+      row('عدد رينولدز',f(re))+
+      row('الحكم',verdict)+
+      '</table>';
+  }catch(e){fail('reout',e);}
+}
+function runTau(){
+  try{
+    var o={radius:num('r4'),bodyDensity:num('db4'),fluidDensity:num('df4'),viscosity:num('e4'),g:9.81};
+    var tau=ViscosityTerminal.timeConstant(o);
+    var vt=ViscosityTerminal.terminalVelocity(o).velocity;
+    var t=num('t4');
+    document.getElementById('tauout').innerHTML='<table>'+
+      row('ثابت الزمن τ (s)',f(tau))+
+      row('السرعة عند الزمن المدخل (m/s)',f(ViscosityTerminal.speedAt(o,t)))+
+      row('نسبة السرعة إلى الحدية',f(ViscosityTerminal.speedAt(o,t)/vt))+
+      row('الزمن للوصول إلى 95% (s)',f(ViscosityTerminal.timeToReach(o,0.95)))+
+      '</table>';
+  }catch(e){fail('tauout',e);}
+}
+</script>
+</html>

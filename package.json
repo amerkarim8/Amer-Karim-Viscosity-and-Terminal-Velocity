@@ -1,0 +1,10 @@
+{
+  "name": "amer-karim-viscosity-terminal-velocity",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Viscosity and terminal velocity by Amer Karim: Stokes' drag on a sphere, the terminal speed it settles at, the viscosity a measured fall gives back, the Reynolds number and how the sphere closes in on that speed",
+  "type": "commonjs",
+  "scripts": { "test": "node --test" },
+  "license": "MIT",
+  "author": "Amer Karim"
+}
